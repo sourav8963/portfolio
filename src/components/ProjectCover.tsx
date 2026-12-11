@@ -35,7 +35,7 @@ export function ProjectCover({ project, priority, className }: { project: Projec
   return (
     <div className={cn("dot-grid relative flex flex-col justify-center overflow-hidden bg-sunken p-6 sm:p-8", className)} aria-hidden="true">
       {project.highlights ? (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-3">
           {project.highlights.map((h) => (
             <div key={h.label} className="rounded-2xl border border-line bg-raised p-3 sm:p-4">
               <div className="font-mono text-lg font-semibold tabular-nums tracking-tight sm:text-2xl" style={{ color: "var(--ml)" }}>
@@ -56,7 +56,7 @@ export function ProjectCover({ project, priority, className }: { project: Projec
             <span className="relative z-10 size-[9px] shrink-0 rounded-full ring-4 ring-raised" style={{ background: layerVar[n.layer] }} />
             <span className="min-w-0">
               <span className="block truncate text-[13px] font-medium">{n.label}</span>
-              {n.detail && <span className="block truncate font-mono text-[10.5px] text-subtle">{n.detail}</span>}
+              {n.detail && <span className="block truncate font-mono text-[11px] text-subtle">{n.detail}</span>}
             </span>
           </li>
         ))}

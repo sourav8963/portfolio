@@ -13,7 +13,7 @@ export default function BlogIndex() {
   return (
     <div className="mx-auto max-w-4xl px-5 pb-24 pt-32 md:px-8 md:pt-40">
       <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">Writing</h1>
-      <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted">
+      <p className="mt-4 max-w-[42rem] text-lg leading-relaxed text-muted">
         Notes on full stack development, the projects I build, and what I learn along the way.
       </p>
       {posts.length ? <BlogList posts={posts} /> : <p className="mt-12 text-muted">No articles yet — check back soon.</p>}

@@ -149,7 +149,7 @@ export function TraceConsole() {
                   </span>
                   <div className="min-w-0">
                     <div className={cn("text-[13px] font-medium transition-colors duration-300", on ? "text-fg" : "text-muted")}>{n.label}</div>
-                    <div className="truncate font-mono text-[10.5px] text-subtle">{n.tech.join(" · ")}</div>
+                    <div className="truncate font-mono text-[11px] text-subtle">{n.tech.join(" · ")}</div>
                   </div>
                 </li>
               );
@@ -169,12 +169,13 @@ export function TraceConsole() {
         </div>
 
         {/* Log */}
-        <div className="flex min-h-[188px] flex-col p-4 font-mono text-[11.5px] leading-[1.7]">
+        <div className="flex flex-col p-4 font-mono text-[11.5px] leading-[1.7]">
           <div className="mb-2 flex items-center justify-between text-subtle">
             <span className="truncate">{scenarios[scenarioIdx].name}</span>
             <span className="tabular-nums">{total}ms</span>
           </div>
-          <ul className="grid gap-0.5" aria-live="polite">
+          {/* Reserve all five log rows so the card never resizes as the trace restarts. */}
+          <ul className="grid min-h-[calc(5*1.7em+4*0.125rem)] content-start gap-0.5" aria-live="polite">
             <AnimatePresence initial={false}>
               {steps.slice(0, step + 1).map((s, i) => (
                 <motion.li
@@ -193,7 +194,7 @@ export function TraceConsole() {
               ))}
             </AnimatePresence>
           </ul>
-          <p className="mt-auto pt-3 text-[10.5px] text-subtle">Simulated trace · patterns from CollabSphere &amp; FinSight</p>
+          <p className="mt-auto pt-3 text-[11px] text-subtle">Simulated trace · patterns from CollabSphere &amp; FinSight</p>
         </div>
       </div>
     </div>

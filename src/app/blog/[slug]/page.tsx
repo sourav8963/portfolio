@@ -41,7 +41,7 @@ export default async function PostPage({ params }: Props) {
   };
 
   return (
-    <article className="mx-auto max-w-[72ch] px-5 pb-24 pt-32 md:pt-40">
+    <article className="mx-auto max-w-[48rem] px-5 pb-24 pt-32 md:pt-40">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
         <ArrowLeft size={15} aria-hidden="true" /> All articles

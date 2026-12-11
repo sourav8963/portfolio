@@ -24,7 +24,7 @@ export function Footer() {
               <div className="text-xs text-subtle">{site.role}</div>
             </div>
           </div>
-          <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-muted">
+          <p className="mt-4 max-w-[21rem] text-sm leading-relaxed text-muted">
             Building scalable web applications and thoughtful interfaces from {site.location}.
           </p>
           <ul className="mt-5 flex gap-1" aria-label="Social links">
@@ -48,16 +48,16 @@ export function Footer() {
           </ul>
         </div>
         <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          <ul className="grid grid-cols-2 gap-x-6 text-sm">
             {navLinks.map((l) => (
               <li key={l.id}>
-                <Link href={l.href} className="text-muted transition-colors hover:text-fg">
+                <Link href={l.href} className="inline-flex min-h-9 items-center text-muted transition-colors hover:text-fg">
                   {l.label}
                 </Link>
               </li>
             ))}
             <li>
-              <a href={site.resume} className="text-muted transition-colors hover:text-fg" target="_blank" rel="noopener noreferrer">
+              <a href={site.resume} className="inline-flex min-h-9 items-center text-muted transition-colors hover:text-fg" target="_blank" rel="noopener noreferrer">
                 Resume
               </a>
             </li>

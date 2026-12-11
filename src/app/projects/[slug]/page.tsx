@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
                 <GithubIcon size={16} /> View code
               </a>
             ) : p.repoPrivate ? (
-              <span className="chip h-11 px-4 text-sm">
+              <span className="chip min-h-11 rounded-[22px] px-4 text-sm">
                 <Lock size={14} aria-hidden="true" /> Private repository · walkthrough on request
               </span>
             ) : null}
@@ -152,7 +152,7 @@ export default async function ProjectPage({ params }: Props) {
             {(p.highlights || p.outcomes) && (
               <Block title="Results">
                 {p.highlights && (
-                  <dl className="mb-6 grid grid-cols-3 gap-3">
+                  <dl className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-3">
                     {p.highlights.map((h) => (
                       <div key={h.label} className="card p-4">
                         <dd className="font-mono text-2xl font-semibold tabular-nums tracking-tight">{h.value}</dd>

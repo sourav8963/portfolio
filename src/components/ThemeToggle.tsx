@@ -21,6 +21,11 @@ export function ThemeToggle() {
     root.classList.add("theme-transition");
     root.classList.toggle("dark", next);
     window.setTimeout(() => root.classList.remove("theme-transition"), 320);
+    // Status bar / browser chrome follows the chosen theme, not only the OS setting.
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      m.removeAttribute("media");
+      m.setAttribute("content", next ? "#08090b" : "#f7f7f5");
+    });
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {}

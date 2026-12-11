@@ -38,7 +38,7 @@ export function BlogList({ posts }: { posts: (PostMeta & { dateLabel: string })[
               </time>
               <div>
                 <h2 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-client">{p.title}</h2>
-                <p className="mt-2 max-w-[65ch] leading-relaxed text-muted">{p.description}</p>
+                <p className="mt-2 max-w-[43rem] leading-relaxed text-muted">{p.description}</p>
                 <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-subtle">
                   <span className="text-fg/80">{p.category}</span>
                   <span>{p.readingMinutes} min read</span>

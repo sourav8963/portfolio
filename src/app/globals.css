@@ -115,6 +115,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    overflow-wrap: break-word; /* long single words at large text sizes */
   }
   p {
     text-wrap: pretty;
@@ -183,14 +184,16 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    height: 1.75rem;
-    padding: 0 0.65rem;
+    min-height: 1.75rem;
+    max-width: 100%;
+    padding: 0.2rem 0.65rem;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--bg-sunken);
     color: var(--fg-muted);
     font-size: 0.78rem;
-    white-space: nowrap;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
   }
   .section-title {
     font-size: clamp(1.9rem, 3.4vw, 2.75rem);
@@ -333,5 +336,27 @@
       border-color 280ms ease,
       color 280ms ease,
       fill 280ms ease !important;
+  }
+}
+
+/* Mobile platform layer (unlayered so it wins over utilities where it must). */
+a,
+button,
+select,
+summary,
+[role="button"] {
+  touch-action: manipulation; /* no double-tap-zoom wait on controls */
+}
+button,
+select,
+[role="button"] {
+  -webkit-user-select: none; /* long-press shouldn't select a control's label */
+  user-select: none;
+}
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* below 16px iOS zooms into the field and stays zoomed */
   }
 }

@@ -31,7 +31,7 @@ export function Resume() {
           <h2 id="resume-title" className="text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
             The one-page version.
           </h2>
-          <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">
+          <p className="mt-3 max-w-[34.5rem] leading-relaxed text-muted">
             Skills, internship, projects and education on a single page. Updated December 2026.
           </p>
         </div>

@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export default function NotFound() {
   return (
-    <section className="relative grid min-h-[100dvh] place-items-center overflow-hidden px-5 pt-24">
+    <section className="relative grid min-h-[100svh] place-items-center overflow-hidden px-5 pt-24">
       <div aria-hidden="true" className="ambient pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(50%_50%_at_50%_45%,black,transparent)]" />
       <div className="w-full max-w-xl">

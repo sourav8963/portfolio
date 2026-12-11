@@ -2,8 +2,9 @@ import { z } from "zod";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(80, "That name is a bit long (80 characters max)."),
-  email: z.string().trim().email("Enter a valid email so I can reply."),
-  subject: z.string().trim().min(3, "Add a short subject.").max(120, "Keep the subject under 120 characters."),
+  email: z.string().trim().max(254, "That email address is too long.").email("Enter a valid email so I can reply."),
+  subject: z.string().trim().min(3, "Add a short subject.").max(120, "Keep the subject under 120 characters.")
+    .transform((s) => s.replace(/\s+/g, " ")),
   message: z
     .string()
     .trim()

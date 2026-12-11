@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { GeistSans, GeistMono } from "./fonts";
 import { Toaster } from "sonner";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -36,7 +35,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint: dark by default, honours a saved choice. Avoids a theme flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':true;var r=document.documentElement;r.classList.toggle('dark',d);}catch(e){document.documentElement.classList.add('dark')}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':true;var r=document.documentElement;r.classList.toggle('dark',d);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.removeAttribute('media');m.setAttribute('content',d?'#08090b':'#f7f7f5')});}catch(e){document.documentElement.classList.add('dark')}})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",

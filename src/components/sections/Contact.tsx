@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowUpRight, Check, LoaderCircle, Mail, Send } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { sendContact } from "@/app/actions/contact";
@@ -14,6 +14,7 @@ import { cn } from "@/lib/cn";
 
 export function Contact() {
   const [startedAt] = useState(() => Date.now());
+  const inFlight = useRef(false);
   const [sent, setSent] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -29,21 +30,33 @@ export function Contact() {
     mode: "onTouched",
   });
 
-  const onSubmit = handleSubmit(async (values) => {
+  const send = async (values: ContactInput) => {
     setServerError(null);
     const res = await sendContact(values);
     if (res.ok) {
       setSent(true);
       reset(blankForm());
-      toast.success("Message sent — I'll reply within a couple of days.");
+      toast.success("Message sent — I'll reply within a couple of days.", { id: "contact-result" });
       return;
     }
     if (res.fieldErrors) {
       Object.entries(res.fieldErrors).forEach(([k, v]) => v && setError(k as keyof ContactInput, { message: v }));
     }
     setServerError(res.error);
-    toast.error(res.error);
-  });
+    toast.error(res.error, { id: "contact-result" });
+  };
+
+  // A fast double-click must not send twice: ignore submits while one is in flight.
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (inFlight.current) {
+      e.preventDefault();
+      return;
+    }
+    inFlight.current = true;
+    return handleSubmit(send)(e).finally(() => {
+      inFlight.current = false;
+    });
+  };
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-24 overflow-hidden border-t border-line">
@@ -53,7 +66,7 @@ export function Contact() {
           <h2 id="contact-title" className="section-title">
             Have an idea? Let&apos;s build something great together.
           </h2>
-          <p className="mt-5 max-w-[46ch] leading-relaxed text-muted">
+          <p className="mt-5 max-w-[30.5rem] leading-relaxed text-muted">
             Internship roles, freelance projects, or a question about something I&apos;ve built — my inbox is open. I usually
             reply within a couple of days.
           </p>

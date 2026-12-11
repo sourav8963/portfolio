@@ -190,7 +190,7 @@ async function Repos() {
     <div className="mt-4">
       <div className="mb-4 mt-10 flex items-baseline justify-between">
         <h3 className="text-sm font-medium text-subtle">Recently pushed repositories</h3>
-        <a href={`${site.socials.github}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="text-sm text-muted hover:text-fg">
+        <a href={`${site.socials.github}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-sm text-muted hover:text-fg">
           All repositories →
         </a>
       </div>
@@ -208,7 +208,7 @@ async function Repos() {
                 <ArrowUpRight size={15} className="shrink-0 text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </div>
               <p className="mt-2 line-clamp-2 text-sm text-muted">{r.description ?? projects.find((p) => p.repo?.toLowerCase() === r.html_url.toLowerCase())?.tagline ?? "No description provided."}</p>
-              <div className="mt-auto flex items-center gap-4 pt-4 text-xs text-subtle">
+              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4 text-xs text-subtle">
                 {r.language && <span>{r.language}</span>}
                 <span className="flex items-center gap-1 tabular-nums">
                   <Star size={12} aria-hidden="true" /> {r.stargazers_count}

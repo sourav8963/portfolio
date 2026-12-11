@@ -60,7 +60,7 @@ export function Hero() {
             Building Digital Experiences <span className="text-muted">That Make an Impact.</span>
           </motion.h1>
 
-          <motion.p {...enter(0.28)} className="mt-6 max-w-[56ch] text-[1.0625rem] leading-relaxed text-muted md:text-lg">
+          <motion.p {...enter(0.28)} className="mt-6 max-w-[39.5rem] text-[1.0625rem] leading-relaxed text-muted md:text-lg">
             I&apos;m <span className="font-medium text-fg">Sourav Kumar</span>, a{" "}
             <span className="font-medium text-fg">Full Stack Developer</span> passionate about building scalable
             applications, solving real-world problems, and transforming ideas into meaningful digital products.

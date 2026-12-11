@@ -189,9 +189,7 @@ function SmallCard({ project }: { project: Project }) {
     <motion.article layout {...cardMotion} className="card group flex flex-col p-5 transition-[border-color] duration-200 hover:border-line-strong">
       <div className="flex items-center justify-between text-xs text-subtle">
         <span>{project.category}</span>
-        <Link href={`/projects/${project.slug}`} aria-label={`${project.title} details`} className="text-muted hover:text-fg">
-          <ArrowUpRight size={16} className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </Link>
+        <ArrowUpRight size={16} aria-hidden="true" className="text-muted transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
       </div>
       <h3 className="mt-4 text-lg font-semibold tracking-tight">
         <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:rounded-[20px]">
