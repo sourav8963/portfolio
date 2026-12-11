@@ -9,7 +9,7 @@ export function BlogTeaser() {
   return (
     <section aria-labelledby="writing-title" className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading id="writing-title" title="Writing." lead="Notes on things I've built and what I learned building them." />
+        <SectionHeading id="writing-title" title="Writing." lead="Notes from building things." />
         <Link href="/blog" className="btn btn-secondary mb-10 h-9 px-4 text-[13px] md:mb-14">
           All articles <ArrowUpRight size={14} aria-hidden="true" />
         </Link>

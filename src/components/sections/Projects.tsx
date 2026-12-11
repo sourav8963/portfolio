@@ -8,6 +8,7 @@ import { projects, projectCategories, type Project } from "@/content/projects";
 import { GithubIcon } from "../BrandIcons";
 import { ProjectCover } from "../ProjectCover";
 import { SectionHeading } from "../Reveal";
+import { Tilt } from "../Interactions";
 import { TechIcon } from "../TechIcon";
 import { cn } from "@/lib/cn";
 
@@ -34,7 +35,7 @@ export function Projects() {
       <SectionHeading
         id="projects-title"
         title="Selected work."
-        lead="Real projects with real code. Open any one for the full case study: problem, architecture, challenges and results."
+        lead="Open any project for the full case study."
       />
 
       {/* Filters */}
@@ -139,14 +140,26 @@ function ProjectLinks({ project, compact }: { project: Project; compact?: boolea
 
 function FeaturedCard({ project, flip, priority }: { project: Project; flip: boolean; priority?: boolean }) {
   return (
-    <motion.article layout {...cardMotion} className="card group grid grid-cols-1 overflow-hidden md:grid-cols-2">
+    <motion.article
+      layout
+      initial={{ opacity: 0, x: flip ? 60 : -60 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      exit={cardMotion.exit}
+      transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+      className="card group grid grid-cols-1 overflow-hidden md:grid-cols-2"
+    >
       <Link
         href={`/projects/${project.slug}`}
         aria-label={`${project.title} case study`}
         className={cn("block min-w-0 border-line max-md:border-b", flip ? "md:order-2 md:border-l" : "md:border-r")}
         tabIndex={-1}
       >
-        <ProjectCover project={project} priority={priority} className={cn("h-full w-full", project.image ? "aspect-[16/11]" : "md:min-h-[22rem]")} />
+        <Tilt className="h-full" max={5}>
+          <div className="h-full transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]">
+            <ProjectCover project={project} priority={priority} className={cn("h-full w-full", project.image ? "aspect-[16/11]" : "md:min-h-[18rem]")} />
+          </div>
+        </Tilt>
       </Link>
       <div className="flex min-w-0 flex-col p-6 sm:p-8">
         <div className="flex items-center gap-2 text-xs text-subtle">
@@ -164,13 +177,13 @@ function FeaturedCard({ project, flip, priority }: { project: Project; flip: boo
           </Link>
         </h3>
         <p className="mt-1 text-sm text-muted">{project.tagline}</p>
-        <p className="mt-4 leading-relaxed text-muted">{project.description}</p>
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
-          {project.stack.map((s) => (
+          {project.stack.slice(0, 5).map((s) => (
             <li key={s} className="chip h-7 text-[12px]">
               <TechIcon name={s} size={12} /> {s}
             </li>
           ))}
+          {project.stack.length > 5 && <li className="chip h-7 text-[12px]">+{project.stack.length - 5}</li>}
         </ul>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-7">
           <ProjectLinks project={project} />
@@ -186,7 +199,8 @@ function FeaturedCard({ project, flip, priority }: { project: Project; flip: boo
 
 function SmallCard({ project }: { project: Project }) {
   return (
-    <motion.article layout {...cardMotion} className="card group flex flex-col p-5 transition-[border-color] duration-200 hover:border-line-strong">
+    <motion.article layout {...cardMotion} className="h-full">
+      <Tilt className="card group flex h-full flex-col p-5 transition-[border-color] duration-200 hover:border-line-strong">
       <div className="flex items-center justify-between text-xs text-subtle">
         <span>{project.category}</span>
         <ArrowUpRight size={16} aria-hidden="true" className="text-muted transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
@@ -196,7 +210,7 @@ function SmallCard({ project }: { project: Project }) {
           {project.title}
         </Link>
       </h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{project.tagline}</p>
       <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
         {project.stack.slice(0, 4).map((s) => (
           <li key={s} className="font-mono text-[11px] text-subtle">
@@ -207,6 +221,7 @@ function SmallCard({ project }: { project: Project }) {
       <div className="mt-auto pt-5">
         <ProjectLinks project={project} compact />
       </div>
+      </Tilt>
     </motion.article>
   );
 }

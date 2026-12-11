@@ -31,18 +31,9 @@ export const navLinks = [
 
 export const about = {
   paragraphs: [
-    "I build full-stack web applications end to end: responsive React and Next.js interfaces, REST APIs and server-side logic in Node.js and Express, and the data models behind them in PostgreSQL and MongoDB.",
-    "I care about the parts users never see but always feel: authentication and role-based access done properly, APIs that stay predictable, queries that stay fast, and deployments that stay up. Lately I've been working on real-time systems with Socket.io and WebRTC, and on cross-platform apps with Flutter.",
+    "I build web apps end to end: React and Next.js up front, Node.js and Express behind them, PostgreSQL and MongoDB underneath.",
   ],
-  focus: [
-    "Full stack development",
-    "Frontend & UI engineering",
-    "REST API design & integration",
-    "Auth (JWT, RBAC)",
-    "Database modelling",
-    "Performance optimisation",
-    "Scalable architecture",
-  ],
+  focus: ["Real-time (Socket.io, WebRTC)", "REST APIs", "Auth & RBAC", "Database design", "Performance"],
   education: {
     degree: "B.Tech, Computer Science & Engineering",
     school: "Birla Institute of Technology, Mesra",

@@ -3,6 +3,7 @@ import { GeistSans, GeistMono } from "./fonts";
 import { Toaster } from "sonner";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { PointerSpotlight } from "@/components/Interactions";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -67,8 +68,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Nav />
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">{children}</main>
         <Footer />
+        <PointerSpotlight />
         <Toaster position="bottom-right" theme="system" richColors closeButton />
       </body>
     </html>

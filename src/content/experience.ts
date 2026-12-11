@@ -20,8 +20,8 @@ export const experience: Experience[] = [
     summary:
       "Full-stack internship building modern web applications: frontend and backend features, API integration, and a real-world collaboration platform.",
     points: [
-      "Built and shipped full-stack features across two cross-platform products (Flutter mobile, React.js frontend, Node.js backend, AWS) in a fast-paced Agile team, from sprint planning through production release.",
-      "Designed, built and maintained REST APIs with server-side logic, integrated with AWS cloud services, ensuring reliable data flow and a high-quality user experience across both applications.",
+      "Shipped full-stack features on two cross-platform products (Flutter, React.js, Node.js, AWS) in an Agile team, from sprint planning to production.",
+      "Built and maintained REST APIs integrated with AWS services, keeping data flow reliable across both apps.",
     ],
     stack: ["React.js", "Node.js", "Flutter", "AWS", "REST APIs", "Agile"],
     project: { name: "CollabSphere", href: "/projects/collabsphere" },

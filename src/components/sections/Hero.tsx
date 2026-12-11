@@ -1,25 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDownRight, Download, Mail, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { GithubIcon, LinkedinIcon } from "../BrandIcons";
-import { TechIcon } from "../TechIcon";
-import { TraceConsole } from "../TraceConsole";
+import { Magnetic } from "../Interactions";
+import { Stack3D } from "../Stack3D";
 
 const ease = [0.23, 1, 0.32, 1] as const;
+const roles = ["scalable web apps", "real-time systems", "clean REST APIs", "full-stack products"];
 
-const floating = [
-  { name: "TypeScript", className: "-top-4 left-10", delay: 0 },
-  { name: "Node.js", className: "-top-4 right-24", delay: 1.2 },
-  { name: "PostgreSQL", className: "-bottom-4 left-16", delay: 2.1 },
-  { name: "Next.js", className: "-bottom-4 right-8", delay: 0.6 },
-];
+function RotatingRole() {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setI((n) => (n + 1) % roles.length), 2400);
+    return () => clearInterval(t);
+  }, [reduce]);
+
+  return (
+    <span className="relative inline-grid overflow-hidden align-bottom">
+      {/* invisible longest phrase reserves the width, so nothing shifts */}
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-medium">
+        full-stack products
+      </span>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={roles[i]}
+          className="col-start-1 row-start-1 font-medium text-fg"
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.45, ease }}
+        >
+          {roles[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
 export function Hero() {
   const reduce = useReducedMotion();
-  // Non-uniform stagger: headline lands first, supporting pieces settle after.
   const enter = (delay: number) =>
     reduce
       ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.3 } }
@@ -30,15 +55,15 @@ export function Hero() {
         };
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-32 md:pt-40">
+    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 md:pt-36">
       <div aria-hidden="true" className="ambient pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         className="dot-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(70%_60%_at_60%_30%,black,transparent)]"
       />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-8 md:px-8 lg:grid-cols-12 lg:gap-12 lg:pb-12">
-        <div className="lg:col-span-7 xl:col-span-7">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 pb-10 md:px-8 lg:grid-cols-12 lg:gap-10 lg:pb-16">
+        <div className="lg:col-span-7">
           <motion.div {...enter(0.05)} className="flex flex-wrap items-center gap-2">
             <span className="chip border-ok/30 text-fg">
               <span className="relative flex size-2">
@@ -55,85 +80,63 @@ export function Hero() {
           <motion.h1
             id="hero-title"
             {...enter(0.12)}
-            className="mt-7 text-[clamp(2.6rem,5.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.042em]"
+            className="mt-7 text-[clamp(2.6rem,5.6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
           >
-            Building Digital Experiences <span className="text-muted">That Make an Impact.</span>
+            Building Digital Experiences{" "}
+            <span className="bg-[linear-gradient(100deg,var(--client),var(--realtime)_55%,var(--data))] bg-clip-text text-transparent">
+              That Make an Impact.
+            </span>
           </motion.h1>
 
-          <motion.p {...enter(0.28)} className="mt-6 max-w-[39.5rem] text-[1.0625rem] leading-relaxed text-muted md:text-lg">
-            I&apos;m <span className="font-medium text-fg">Sourav Kumar</span>, a{" "}
-            <span className="font-medium text-fg">Full Stack Developer</span> passionate about building scalable
-            applications, solving real-world problems, and transforming ideas into meaningful digital products.
+          <motion.p {...enter(0.28)} className="mt-6 text-lg text-muted md:text-xl">
+            Hi, I&apos;m Sourav. I build <RotatingRole />
           </motion.p>
 
           <motion.div {...enter(0.4)} className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/#projects" className="btn btn-primary group">
-              View projects
-              <ArrowDownRight
-                size={16}
-                aria-hidden="true"
-                className="transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-              />
-            </Link>
-            <a href={site.resume} download="Sourav_Kumar_Resume.pdf" className="btn btn-secondary">
-              <Download size={16} aria-hidden="true" /> Download resume
-            </a>
+            <Magnetic>
+              <Link href="/#projects" className="btn btn-primary group h-12 px-6">
+                View projects
+                <ArrowDownRight
+                  size={16}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <a href={site.resume} download="Sourav_Kumar_Resume.pdf" className="btn btn-secondary h-12 px-6">
+                <Download size={16} aria-hidden="true" /> Resume
+              </a>
+            </Magnetic>
+            <ul className="ml-1 flex items-center gap-1" aria-label="Profiles">
+              {[
+                { href: site.socials.github, label: "GitHub", icon: <GithubIcon size={18} /> },
+                { href: site.socials.linkedin, label: "LinkedIn", icon: <LinkedinIcon size={18} /> },
+                { href: `mailto:${site.email}`, label: "Email", icon: <Mail size={18} aria-hidden="true" /> },
+              ].map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="grid size-11 place-items-center rounded-full text-muted transition-[color,background-color,transform] duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:bg-sunken hover:text-fg"
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </motion.div>
-
-          <motion.ul {...enter(0.5)} className="mt-9 flex items-center gap-1" aria-label="Profiles">
-            {[
-              { href: site.socials.github, label: "GitHub", icon: <GithubIcon size={17} /> },
-              { href: site.socials.linkedin, label: "LinkedIn", icon: <LinkedinIcon size={17} /> },
-              { href: `mailto:${site.email}`, label: "Email", icon: <Mail size={17} aria-hidden="true" /> },
-            ].map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target={s.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="grid size-10 place-items-center rounded-full text-muted transition-colors duration-200 hover:bg-sunken hover:text-fg"
-                >
-                  {s.icon}
-                </a>
-              </li>
-            ))}
-            <li className="ml-3 hidden font-mono text-xs text-subtle sm:block">{site.email}</li>
-          </motion.ul>
         </div>
 
         <motion.div
-          className="relative lg:col-span-5"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.35, ease }}
+          className="lg:col-span-5"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, rotate: -4 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 1.1, delay: 0.3, ease }}
         >
-          <TraceConsole />
-          {floating.map((f) => (
-            <motion.span
-              key={f.name}
-              aria-hidden="true"
-              className={`chip absolute hidden bg-raised shadow-[var(--shadow)] sm:inline-flex ${f.className}`}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={
-                reduce
-                  ? { opacity: 1, scale: 1 }
-                  : { opacity: 1, scale: 1, y: [0, -6, 0] }
-              }
-              transition={
-                reduce
-                  ? { duration: 0.3 }
-                  : {
-                      opacity: { duration: 0.5, delay: 0.9 + f.delay * 0.2 },
-                      scale: { duration: 0.5, delay: 0.9 + f.delay * 0.2, ease },
-                      y: { duration: 5, repeat: Infinity, ease: "easeInOut", delay: f.delay },
-                    }
-              }
-            >
-              <TechIcon name={f.name} size={13} className="text-fg" />
-              {f.name}
-            </motion.span>
-          ))}
+          <Stack3D />
         </motion.div>
       </div>
     </section>

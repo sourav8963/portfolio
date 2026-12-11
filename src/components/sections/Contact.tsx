@@ -62,13 +62,12 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-24 overflow-hidden border-t border-line">
       <div aria-hidden="true" className="ambient pointer-events-none absolute inset-0 -z-10 rotate-180" />
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
+        <Reveal x={-30} className="lg:col-span-5">
           <h2 id="contact-title" className="section-title">
             Have an idea? Let&apos;s build something great together.
           </h2>
           <p className="mt-5 max-w-[30.5rem] leading-relaxed text-muted">
-            Internship roles, freelance projects, or a question about something I&apos;ve built — my inbox is open. I usually
-            reply within a couple of days.
+            Internships, freelance work or a quick question. I reply within a couple of days.
           </p>
           <ul className="mt-8 grid gap-2">
             {[

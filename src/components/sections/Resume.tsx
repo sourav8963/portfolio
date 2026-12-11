@@ -32,7 +32,7 @@ export function Resume() {
             The one-page version.
           </h2>
           <p className="mt-3 max-w-[34.5rem] leading-relaxed text-muted">
-            Skills, internship, projects and education on a single page. Updated December 2026.
+            Updated December 2026.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

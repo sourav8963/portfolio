@@ -16,7 +16,7 @@ export function GithubActivity() {
         <SectionHeading
           id="github-title"
           title="Shipping in public."
-          lead="Live from the GitHub API, refreshed hourly. Every number here is real."
+          lead="Live from GitHub, refreshed hourly."
         />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <Suspense fallback={<StatsSkeleton />}>

@@ -16,14 +16,13 @@ export function Experience() {
               <span aria-hidden="true" className="absolute left-0 top-2 grid size-[15px] place-items-center rounded-full bg-bg ring-1 ring-line-strong">
                 <span className="size-[7px] rounded-full bg-realtime" />
               </span>
-              <Reveal>
+              <Reveal x={-30}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="text-xl font-semibold tracking-tight">
                     {e.role} <span className="text-muted">· {e.company}</span>
                   </h3>
                   <span className="font-mono text-xs text-subtle">{e.period}</span>
                 </div>
-                <p className="mt-3 leading-relaxed text-muted">{e.summary}</p>
                 <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-muted">
                   {e.points.map((p) => (
                     <li key={p.slice(0, 24)} className="flex gap-3">
@@ -60,13 +59,12 @@ export function Experience() {
           <h3 className="mb-4 text-sm font-medium text-subtle">Education</h3>
           <div className="grid gap-4">
             {education.map((ed, i) => (
-              <Reveal key={ed.school} delay={i * 0.07} className="card p-6">
+              <Reveal key={ed.school} x={30} delay={i * 0.07} className="card p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="font-semibold tracking-tight">{ed.school}</h4>
                   <span className="font-mono text-xs text-subtle">{ed.period}</span>
                 </div>
                 <p className="mt-1 text-sm text-fg/90">{ed.degree}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{ed.detail}</p>
               </Reveal>
             ))}
           </div>
